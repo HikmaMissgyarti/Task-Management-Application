@@ -5,51 +5,341 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Nebula — Task Management</title>
+
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
-          colors: { nebula: { 50: '#F8F6FF', 100: '#F0EBFF', 200: '#E4D9FF', 300: '#C9B5F5', 400: '#A78BFA', 500: '#8B5CF6', 600: '#7C3AED', 700: '#6D28D9' } },
-          fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui'] }
+          colors: {
+            nebula: {
+              50: '#F8F6FF',
+              100: '#F0EBFF',
+              200: '#E4D9FF',
+              300: '#C9B5F5',
+              400: '#A78BFA',
+              500: '#8B5CF6',
+              600: '#7C3AED',
+              700: '#6D28D9'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui']
+          }
         }
       }
     }
   </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link
     href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
     rel="stylesheet">
+
   <link rel="stylesheet" href="./css/style.css">
 </head>
 
 <body class="bg-[#F7F7FA] text-slate-800">
+
   <div id="toast" class="toast"></div>
 
-  <section id="auth-screen" class="min-h-screen flex items-center justify-center p-5">
-    <div class="auth-card">
-      <div class="brand-mark mx-auto mb-5">✓</div>
-      <h1 class="text-3xl font-extrabold text-center tracking-tight">nebula</h1>
-      <p class="text-sm text-slate-500 text-center mt-2 mb-7">Make room for great work.</p>
-      <form id="login-form" class="space-y-4">
-        <label class="field-label">Email
-          <input id="login-email" type="email" class="field" placeholder="nama@email.com" required>
-        </label>
-        <label class="field-label">Password
-          <input id="login-password" type="password" class="field" placeholder="Masukkan password" required>
-        </label>
-        <button class="primary-btn w-full" type="submit">Masuk ke workspace <span>→</span></button>
-      </form>
-      <p class="text-xs text-center text-slate-500 mt-5">Gunakan akun yang sudah kamu daftarkan melalui API.</p>
-    </div>
+  <!-- =========================
+       LANDING PAGE
+  ========================== -->
+  <section id="landing-page" class="landing-page">
+
+
+    <nav class="landing-nav">
+      <!-- Logo -->
+      <a href="#" class="landing-brand">
+        <span class="brand-mark">✦</span>
+        <span>nebula</span>
+      </a>
+
+      <!-- Menu Tengah -->
+      <div class="landing-nav-center">
+        <a href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="#about">About</a>
+      </div>
+
+      <!-- Tombol -->
+      <div class="landing-nav-actions">
+        <button id="landing-signin" class="nav-signin">
+          Sign In
+        </button>
+
+        <button id="landing-signup" class="nav-signup">
+          Sign Up
+        </button>
+      </div>
+    </nav>
+
+    <!-- Hero -->
+    <section id="home" class="landing-hero">
+
+      <div class="landing-hero-content">
+        <span class="hero-label">YOUR PERSONAL PRODUCTIVITY SPACE</span>
+
+        <h1>
+          Make Room for
+          <span>Great Work.</span>
+        </h1>
+
+        <p>
+          Organize your tasks, manage your projects, and keep track
+          of your progress. All in one calm and simple workspace.
+        </p>
+
+        <div class="hero-actions">
+          <button id="hero-cta" class="primary-btn">
+            Get Started
+          </button>
+
+          <a href="#features" class="hero-secondary-link">
+            Explore features
+          </a>
+        </div>
+
+        <div class="hero-note">
+          ✦ A calmer way to get things done.
+        </div>
+      </div>
+
+      <div class="landing-hero-visual">
+        <img src="./assets/purple-nebula.png" alt="Purple Nebula Illustration" class="nebula-illustration">
+      </div>
+    </section>
+    
+    <section id="features" class="landing-features">
+      <div class="section-heading">
+        <span>A CLEARER WAY TO WORK</span>
+        <h2>Everything you need. Space to breathe.</h2>
+        <p>From the first idea to the final checkmark, keep it all in perspective.</p>
+      </div>
+
+      <div class="feature-grid">
+
+        <!-- Task Management (besar) -->
+        <div class="feature-card large">
+          <div class="feature-text">
+            <svg class="feature-icon" viewBox="0 0 24 24">
+              <rect x="3" y="3" width="18" height="18" rx="4" />
+              <path d="m8.5 12 2.5 2.5 4.5-5" />
+            </svg>
+            <h3>Task Management</h3>
+            <p>Turn big ideas into small, satisfying next steps.</p>
+          </div>
+          <div class="mini-panel">
+            <h4>Today's focus</h4>
+            <div class="mini-row"><span class="check">✓</span>Define project goals</div>
+            <div class="mini-row"><span class="check">✓</span>Make space for ideas</div>
+            <div class="mini-row"><span class="circle"></span>Bring it all together</div>
+          </div>
+        </div>
+
+        <!-- Project Management (besar) -->
+        <div class="feature-card large">
+          <div class="feature-text">
+            <svg class="feature-icon" viewBox="0 0 24 24">
+              <rect x="3" y="3" width="18" height="18" rx="3" />
+              <path d="M9 3v18M15 3v18" />
+            </svg>
+            <h3>Project Management</h3>
+            <p>Give every project a home and every milestone a plan.</p>
+          </div>
+          <div class="mini-panel">
+            <h4>Website redesign</h4>
+            <div class="mini-row"><span class="label">Strategy</span><i class="dot"></i>In progress</div>
+            <div class="mini-row"><span class="label">Design</span><i class="dot"></i>Next up</div>
+            <div class="mini-row"><span class="label">Launch</span><i class="dot"></i>On the horizon</div>
+          </div>
+        </div>
+
+        <!-- Calendar -->
+        <div class="feature-card small">
+          <svg class="feature-icon" viewBox="0 0 24 24">
+            <rect x="3" y="4" width="18" height="17" rx="3" />
+            <path d="M8 2v4M16 2v4M3 10h18M8 15h.01M12 15h.01M16 15h.01" />
+          </svg>
+          <h3>Calendar</h3>
+          <p>See what's ahead. Plan your days with a little more intention.</p>
+        </div>
+
+        <!-- Progress Tracking -->
+        <div class="feature-card small">
+          <svg class="feature-icon" viewBox="0 0 24 24">
+            <path d="M3 3v16a2 2 0 0 0 2 2h16" />
+            <path d="m19 9-5 5-4-4-3 3" />
+          </svg>
+          <h3>Progress Tracking</h3>
+          <p>See how far you've come and what's ready for your next move.</p>
+        </div>
+
+        <!-- Priority Management -->
+        <div class="feature-card small">
+          <svg class="feature-icon" viewBox="0 0 24 24">
+            <path
+              d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.3 2q2 0 3.1-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.5" />
+          </svg>
+          <h3>Priority Management</h3>
+          <p>Make the important things stand out, so you know where to begin.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="landing-about">
+      <div class="about-content">
+        <span>ABOUT NEBULA</span>
+        <h2>A little more clarity. A little less chaos.</h2>
+        <p>
+          Nebula is a personal task management application designed
+          to help you focus on what matters. Plan your work, organize
+          your projects, and celebrate every little progress.
+        </p>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="landing-cta">
+      <span>READY TO GET STARTED?</span>
+      <h2>Make your next step count.</h2>
+      <p>Bring all your tasks and projects into one organized space.</p>
+      <button id="final-cta" class="primary-btn">
+        Get started with Nebula →
+      </button>
+    </section>
+
+    <footer class="landing-footer">
+      <span>✦ nebula</span>
+      <span>Small steps. Meaningful progress.</span>
+    </footer>
+
   </section>
 
+
+  <!-- =========================
+       AUTH SCREEN
+  ========================== -->
+  <section id="auth-screen" class="auth-screen hidden">
+
+    <div class="auth-visual">
+      <button id="auth-home" class="auth-back">
+        ← Back to home
+      </button>
+
+      <div class="auth-visual-content">
+        <span class="brand-mark">✦</span>
+        <h1>Make room for<br>great work.</h1>
+        <p>
+          Your tasks, projects, and progress — all in one place.
+        </p>
+      </div>
+    </div>
+
+    <div class="auth-form-area">
+
+      <!-- Sign In -->
+      <div id="signin-panel" class="auth-form-content">
+
+        <div class="brand-mark auth-brand-mark">✦</div>
+
+        <h2>Welcome back!</h2>
+        <p class="auth-subtitle">
+          Sign in to continue to your workspace.
+        </p>
+
+        <form id="login-form" class="space-y-4">
+
+          <label class="field-label">
+            Email
+            <input id="login-email" type="email" class="field" placeholder="nama@email.com" required>
+          </label>
+
+          <label class="field-label">
+            Password
+            <input id="login-password" type="password" class="field" placeholder="Masukkan password" required>
+          </label>
+
+          <button class="primary-btn w-full" type="submit">
+            Sign In →
+          </button>
+
+        </form>
+
+        <p class="auth-switch">
+          Don't have an account?
+          <button id="switch-signup">Sign Up</button>
+        </p>
+
+      </div>
+
+
+      <!-- Sign Up -->
+      <div id="signup-panel" class="auth-form-content hidden">
+
+        <div class="brand-mark auth-brand-mark">✦</div>
+
+        <h2>Create your account</h2>
+        <p class="auth-subtitle">
+          Start organizing your work with Nebula.
+        </p>
+
+        <form id="signup-form" class="space-y-4">
+
+          <label class="field-label">
+            Full Name
+            <input id="signup-name" type="text" name="name" class="field" placeholder="Nama lengkap" required>
+          </label>
+
+          <label class="field-label">
+            Email
+            <input id="signup-email" type="email" name="email" class="field" placeholder="nama@email.com" required>
+          </label>
+
+          <label class="field-label">
+            Password
+            <input id="signup-password" type="password" name="password" class="field" placeholder="Minimal 6 karakter"
+              required>
+          </label>
+
+          <button class="primary-btn w-full" type="submit">
+            Create Account →
+          </button>
+
+        </form>
+
+        <p class="auth-switch">
+          Already have an account?
+          <button id="switch-signin">Sign In</button>
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =========================
+       MAIN APPLICATION
+  ========================== -->
   <div id="app-shell" class="hidden min-h-screen">
+
+    <!-- Sidebar -->
     <aside class="sidebar">
-      <a href="#" class="brand" data-page="overview"><span class="brand-mark">✓</span><span>nebula</span></a>
-      <div class="workspace-select">Personal workspace <span>⌄</span></div>
+
+      <a href="#" class="brand" data-page="overview">
+        <span class="brand-mark">✦</span>
+        <span>nebula</span>
+      </a>
+
       <p class="nav-caption">WORKSPACE</p>
+
       <nav class="nav-list">
+
         <button class="nav-link active" data-page="overview">
           <span>▦</span> Overview
         </button>
@@ -70,35 +360,77 @@
         <button class="nav-link" data-page="projects">
           <span>▤</span> Manage Projects
         </button>
+
       </nav>
-      </nav>
-      <div class="projects-heading"><span>YOUR PROJECTS</span><button id="add-project-btn"
-          title="Tambah project">＋</button></div>
-      <div id="project-list" class="project-list"></div>
-      <div class="sidebar-bottom">
-        <button class="nav-link" id="settings-btn"><span>⚙</span> Settings</button>
-        <button class="nav-link logout-btn" id="logout-btn"><span>↪</span> Log out</button>
+
+      <div class="projects-heading">
+        <span>YOUR PROJECTS</span>
+        <button id="add-project-btn" title="Tambah project">＋</button>
       </div>
+
+      <div id="project-list" class="project-list"></div>
+
+      <div class="sidebar-bottom">
+
+        <button class="nav-link" id="settings-btn">
+          <span>⚙</span> Settings
+        </button>
+
+        <button class="nav-link logout-btn" id="logout-btn">
+          <span>↪</span> Log out
+        </button>
+
+      </div>
+
     </aside>
 
+
+    <!-- Main Content -->
     <main class="main-area">
+
       <header class="topbar">
-        <div class="breadcrumb"><span>Workspace</span><b>›</b><strong id="breadcrumb-current">Overview</strong></div>
-        <div class="topbar-right">
-          <div class="search-wrap"><span>⌕</span><input id="global-search" placeholder="Search anything..."></div>
-          <span class="notification">♧</span>
-          <button class="user-menu" id="user-menu"><span class="avatar">A</span><span
-              id="user-name">Account</span><span>⌄</span></button>
+
+        <div class="breadcrumb">
+          <span>Nebula</span>
+          <b>›</b>
+          <strong id="breadcrumb-current">Overview</strong>
         </div>
+
+        <div class="topbar-right">
+
+          <div class="search-wrap">
+            <span>⌕</span>
+            <input id="global-search" placeholder="Search projects...">
+          </div>
+
+          <button class="user-menu" id="user-menu">
+            <span class="avatar">A</span>
+            <span id="user-name">Account</span>
+            <span>⌄</span>
+          </button>
+
+        </div>
+
       </header>
+
       <div id="page-content" class="page-content"></div>
-      <footer class="page-footer"><span>Small steps. Meaningful progress.</span><span>Built for a calmer kind of
-          productivity.</span></footer>
+
+      <footer class="page-footer">
+        <span>Small steps. Meaningful progress.</span>
+        <span>Built for a calmer kind of productivity.</span>
+      </footer>
+
     </main>
+
   </div>
 
+
+  <!-- Modal -->
   <div id="modal-root"></div>
+
+  <!-- Application Script -->
   <script type="module" src="./js/app.js"></script>
+
 </body>
 
 </html>

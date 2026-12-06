@@ -1,4 +1,3 @@
-
 import { post, get, setToken, clearToken } from "./api.js";
 import { renderOverview } from "./pages/overview.js";
 import { renderTasks } from "./pages/tasks.js";
@@ -28,15 +27,58 @@ window.nebulaToast = toast;
 window.nebulaState = state;
 window.nebulaRefresh = loadData;
 
-function showAuth() {
-  $("#auth-screen").classList.remove("hidden");
+function showLanding() {
+  $("#landing-page").classList.remove("hidden");
+  $("#auth-screen").classList.add("hidden");
   $("#app-shell").classList.add("hidden");
 }
 
+function showAuth() {
+  $("#landing-page").classList.add("hidden");
+  $("#auth-screen").classList.remove("hidden");
+  $("#app-shell").classList.add("hidden");
+
+  showSignin();
+}
+
 function showApp() {
+  $("#landing-page").classList.add("hidden");
   $("#auth-screen").classList.add("hidden");
   $("#app-shell").classList.remove("hidden");
 }
+
+function showSignin() {
+  $("#signin-panel").classList.remove("hidden");
+  $("#signup-panel").classList.add("hidden");
+}
+
+function showSignup() {
+  $("#signin-panel").classList.add("hidden");
+  $("#signup-panel").classList.remove("hidden");
+}
+
+// LANDING PAGE NAVIGATION
+
+$("#landing-signin")?.addEventListener("click", showAuth);
+$("#landing-signup")?.addEventListener("click", showSignupFromLanding);
+$("#hero-get-started")?.addEventListener("click", showSignupFromLanding);
+$("#cta-signup")?.addEventListener("click", showSignupFromLanding);
+
+function showSignupFromLanding() {
+  showAuth();
+  showSignup();
+}
+
+const btnShowSignup = $("#show-signup");
+if (btnShowSignup) btnShowSignup.addEventListener("click", showSignup);
+
+const btnShowSignin = $("#show-signin");
+if (btnShowSignin) btnShowSignin.addEventListener("click", showSignin);
+
+$("#auth-home").addEventListener("click", e => {
+  e.preventDefault();
+  showLanding();
+});
 
 // LOAD DATA
 async function loadData() {
@@ -145,6 +187,25 @@ document.querySelectorAll("[data-page]").forEach(el => {
   });
 });
 
+//SIGNUP
+$("#signup-form").addEventListener("submit", async e => {
+  e.preventDefault();
+
+  const formData = new FormData(e.target);
+  const data = Object.fromEntries(formData);
+
+  try {
+    await post("/auth/register", data);
+
+    e.target.reset();
+    showSignin();
+    toast("Account berhasil dibuat. Silakan sign in.");
+
+  } catch (error) {
+    toast(error.message);
+  }
+});
+
 // LOGIN
 $("#login-form").addEventListener("submit", async e => {
   e.preventDefault();
@@ -175,9 +236,13 @@ $("#login-form").addEventListener("submit", async e => {
 // LOGOUT
 $("#logout-btn").addEventListener("click", () => {
   clearToken();
+
   state.tasks = [];
   state.projects = [];
-  showAuth();
+  state.dashboard = null;
+  state.user = null;
+
+  showLanding();
 });
 
 window.addEventListener("nebula:unauthorized", showAuth);
@@ -318,13 +383,12 @@ window.nebulaTaskModal = function (task = {}) {
               Status
               <select class="select-field" name="status">
                 ${[
-                  ["todo", "To do"],
-                  ["in_progress", "In progress"],
-                  ["completed", "Completed"]
-                ].map(([v, l]) => `
-                  <option value="${v}" ${
-                    (task.status || "todo") === v ? "selected" : ""
-                  }>${l}</option>
+      ["todo", "To do"],
+      ["in_progress", "In progress"],
+      ["completed", "Completed"]
+    ].map(([v, l]) => `
+                  <option value="${v}" ${(task.status || "todo") === v ? "selected" : ""
+      }>${l}</option>
                 `).join("")}
               </select>
             </label>
@@ -333,9 +397,8 @@ window.nebulaTaskModal = function (task = {}) {
               Priority
               <select class="select-field" name="priority">
                 ${["low", "medium", "high"].map(v => `
-                  <option value="${v}" ${
-                    (task.priority || "medium") === v ? "selected" : ""
-                  }>${v}</option>
+                  <option value="${v}" ${(task.priority || "medium") === v ? "selected" : ""
+        }>${v}</option>
                 `).join("")}
               </select>
             </label>
@@ -462,7 +525,7 @@ window.nebulaTaskModal = function (task = {}) {
 // BOOT APPLICATION
 async function boot() {
   if (!localStorage.getItem("nebula_token")) {
-    return showAuth();
+    return showLanding();
   }
 
   try {
@@ -483,3 +546,32 @@ async function boot() {
 }
 
 boot();
+
+// ACTIVE LANDING NAVBAR
+const landingLinks = document.querySelectorAll(".landing-nav-center a");
+
+const landingSections = ["home", "features", "about"]
+  .map(id => document.getElementById(id))
+  .filter(Boolean);
+
+function updateLandingNav() {
+  const marker = 200;
+  let activeId = "home";
+
+  for (const section of landingSections) {
+    if (section.getBoundingClientRect().top <= marker) {
+      activeId = section.id;
+    }
+  }
+
+  landingLinks.forEach(link => {
+    const isActive = link.getAttribute("href") === `#${activeId}`;
+    link.classList.toggle("active", isActive);
+  });
+}
+
+window.addEventListener("scroll", updateLandingNav);
+window.addEventListener("load", updateLandingNav);
+window.addEventListener("resize", updateLandingNav);
+
+updateLandingNav();
